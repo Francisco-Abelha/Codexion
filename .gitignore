@@ -58,3 +58,6 @@ dkms.conf
 codexion
 objects/
 codexion.md
+.claude/
+tests/
+notes/

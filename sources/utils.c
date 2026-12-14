@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:17:13 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/11/04 17:41:28 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:40:59 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,14 @@ long	get_current_time(void)
 	gettimeofday(&tv, NULL);
 	current_time = tv.tv_sec * 1000 + tv.tv_usec / 1000;
 	return (current_time);
+}
+
+void	my_print(t_coder *coder, char *message)
+{
+	long	time_stamp;
+
+	pthread_mutex_lock(&coder->simulation->print);
+	time_stamp = get_current_time() - coder->simulation->start_time;
+	printf("%ld %d %s\n", time_stamp, coder->id, message);
+	pthread_mutex_unlock(&coder->simulation->print);
 }

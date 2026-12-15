@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 00:01:58 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:03:29 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,15 @@
 
 void	coder_cycle(t_coder *coder)
 {
+	waiting_loop(coder);
+	my_print(coder, "has taken a dongle");
+	my_print(coder, "has taken a dongle");
 	pthread_mutex_lock(&coder->compile_info_lock);
 	coder->last_compile_start_value = get_current_time();
 	pthread_mutex_unlock(&coder->compile_info_lock);
 	my_print(coder, "is compiling");
 	my_usleep(coder->simulation->rules.time_to_compile);
+	release_both(coder);
 	pthread_mutex_lock(&coder->compile_info_lock);
 	coder->num_compiles++;
 	pthread_mutex_unlock(&coder->compile_info_lock);

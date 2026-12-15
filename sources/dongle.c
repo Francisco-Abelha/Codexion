@@ -6,8 +6,61 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:21:19 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/14 23:21:51 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:54:56 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+void	lock_the_pair(t_coder *coder)
+{
+	if (coder->left_dongle < coder->right_dongle)
+	{
+		pthread_mutex_lock(&coder->left_dongle->lock);
+		pthread_mutex_lock(&coder->right_dongle->lock);
+	}
+	else
+	{
+		pthread_mutex_lock(&coder->right_dongle->lock);
+		pthread_mutex_lock(&coder->left_dongle->lock);
+	}
+}
+
+void	unlock_the_pair(t_coder *coder)
+{
+	pthread_mutex_unlock(&coder->left_dongle->lock);
+	pthread_mutex_unlock(&coder->right_dongle->lock);
+}
+
+int	try_take_both(t_coder *coder)
+{
+	lock_the_pair(coder);
+	if (coder->left_dongle->taken == 0 && coder->right_dongle->taken == 0)
+	{
+		coder->left_dongle->taken = 1;
+		coder->right_dongle->taken = 1;
+		unlock_the_pair(coder);
+		return (1);
+	}
+	unlock_the_pair(coder);
+	return (0);
+}
+
+void	release_both(t_coder *coder)
+{
+	long	released_time;
+
+	lock_the_pair(coder);
+	coder->left_dongle->taken = 0;
+	coder->right_dongle->taken = 0;
+	released_time = get_current_time();
+	coder->left_dongle->released_at = released_time;
+	coder->right_dongle->released_at = released_time;
+	unlock_the_pair(coder);
+}
+
+void	waiting_loop(t_coder *coder)
+{
+	while (!try_take_both(coder))
+		my_usleep(1);
+}

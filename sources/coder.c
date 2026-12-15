@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 15:03:29 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:42:04 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	coder_cycle(t_coder *coder)
 	my_usleep(coder->simulation->rules.time_to_refactor);
 }
 
-void	*routine(void	*coder)
+void	*routine(void *coder)
 {
 	t_coder	*my_coder;
 	int		required_compiles;

@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 18:58:44 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/11/07 16:41:44 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:32:31 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ int	init_simulation(t_simulation *sim)
 	if (pthread_mutex_init(&sim->sim_over_lock, NULL) != 0)
 		return (0);
 	sim->sim_over_bool = 0;
-	if (pthread_mutex_init(&sim->print, NULL) != 0)
+	if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
 		return (pthread_mutex_destroy(&sim->sim_over_lock), 0);
 	if (!init_dongles(sim))
 		return (destroy_shared(sim), 0);

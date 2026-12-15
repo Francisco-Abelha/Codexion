@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 14:54:11 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:05:44 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,10 @@ typedef struct s_simulation
 	long			start_time;
 	t_dongle		*dongles;
 	t_coder			*coders;
-	pthread_mutex_t	print;
+	pthread_mutex_t	print_lock;
 	int				sim_over_bool;
 	pthread_mutex_t	sim_over_lock;
+	pthread_t		monitor;
 }	t_simulation;
 
 int		parse_args(t_args *args, char **argv);
@@ -78,7 +79,7 @@ void	cleanup(t_simulation *sim);
 void	destroy_shared(t_simulation *sim);
 int		init_simulation(t_simulation *sim);
 int		launcher(t_simulation *sim);
-void	*routine(void	*coder);
+void	*routine(void *coder);
 void	my_print(t_coder *coder, char *message);
 void	my_usleep(int milliseconds);
 void	lock_the_pair(t_coder *coder);
@@ -86,5 +87,11 @@ void	unlock_the_pair(t_coder *coder);
 int		try_take_both(t_coder *coder);
 void	release_both(t_coder *coder);
 void	waiting_loop(t_coder *coder);
+int		is_over(t_simulation *sim);
+void	set_over(t_simulation *sim);
+int		all_done(t_simulation *sim);
+void	print_burnout(t_coder *coder);
+int		check_burnout(t_simulation *sim);
+void	*monitor_routine(void *sim);
 
 #endif

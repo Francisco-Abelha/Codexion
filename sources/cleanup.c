@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 15:32:18 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/11/07 16:42:04 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:32:43 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,5 @@ void	cleanup(t_simulation *sim)
 void	destroy_shared(t_simulation *sim)
 {
 	pthread_mutex_destroy(&sim->sim_over_lock);
-	pthread_mutex_destroy(&sim->print);
+	pthread_mutex_destroy(&sim->print_lock);
 }

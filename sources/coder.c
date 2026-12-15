@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 18:53:54 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:29:08 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,14 @@ void	coder_cycle(t_coder *coder)
 	my_usleep(coder->simulation, coder->simulation->rules.time_to_refactor);
 }
 
+void	lone_coder(t_coder *coder)
+{
+	my_print(coder, "has taken a dongle");
+	while (!is_over(coder->simulation))
+		my_usleep(coder->simulation, 1000);
+	return ;
+}
+
 void	*routine(void *coder)
 {
 	t_coder	*my_coder;
@@ -40,6 +48,11 @@ void	*routine(void *coder)
 
 	my_coder = (t_coder *)coder;
 	required_compiles = my_coder->simulation->rules.number_of_compiles_required;
+	if (my_coder->simulation->rules.number_of_coders == 1)
+	{
+		lone_coder(my_coder);
+		return (NULL);
+	}
 	while (my_coder->num_compiles < required_compiles
 		&& !is_over(my_coder->simulation))
 		coder_cycle(my_coder);

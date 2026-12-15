@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 18:44:00 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:06:15 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,5 +93,6 @@ int		all_done(t_simulation *sim);
 void	print_burnout(t_coder *coder);
 int		check_burnout(t_simulation *sim);
 void	*monitor_routine(void *sim);
+void	lone_coder(t_coder *coder);
 
 #endif

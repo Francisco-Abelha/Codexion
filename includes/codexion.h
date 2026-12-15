@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/14 22:30:04 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:03:28 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,5 +80,6 @@ int		init_simulation(t_simulation *sim);
 int		launcher(t_simulation *sim);
 void	*routine(void	*coder);
 void	my_print(t_coder *coder, char *message);
+void	my_usleep(int milliseconds);
 
 #endif

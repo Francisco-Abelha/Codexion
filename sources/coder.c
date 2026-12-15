@@ -1,0 +1,41 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   coder.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
+/*   Updated: 2026/12/15 00:01:58 by fgoncal2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+void	coder_cycle(t_coder *coder)
+{
+	pthread_mutex_lock(&coder->compile_info_lock);
+	coder->last_compile_start_value = get_current_time();
+	pthread_mutex_unlock(&coder->compile_info_lock);
+	my_print(coder, "is compiling");
+	my_usleep(coder->simulation->rules.time_to_compile);
+	pthread_mutex_lock(&coder->compile_info_lock);
+	coder->num_compiles++;
+	pthread_mutex_unlock(&coder->compile_info_lock);
+	my_print(coder, "is debugging");
+	my_usleep(coder->simulation->rules.time_to_debug);
+	my_print(coder, "is refactoring");
+	my_usleep(coder->simulation->rules.time_to_refactor);
+}
+
+void	*routine(void	*coder)
+{
+	t_coder	*my_coder;
+	int		required_compiles;
+
+	my_coder = (t_coder *)coder;
+	required_compiles = my_coder->simulation->rules.number_of_compiles_required;
+	while (my_coder->num_compiles < required_compiles)
+		coder_cycle(my_coder);
+	return (NULL);
+}

@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:17:13 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/14 22:40:59 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:03:14 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,9 @@ void	my_print(t_coder *coder, char *message)
 	time_stamp = get_current_time() - coder->simulation->start_time;
 	printf("%ld %d %s\n", time_stamp, coder->id, message);
 	pthread_mutex_unlock(&coder->simulation->print);
+}
+
+void	my_usleep(int milliseconds)
+{
+	usleep(milliseconds * 1000);
 }

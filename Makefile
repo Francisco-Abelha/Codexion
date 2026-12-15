@@ -10,7 +10,9 @@ SRCS = $(SRC_DIR)/codexion.c \
 	   $(SRC_DIR)/utils.c \
 	   $(SRC_DIR)/init.c \
 	   $(SRC_DIR)/cleanup.c \
-	   $(SRC_DIR)/thread.c
+	   $(SRC_DIR)/thread.c \
+	   $(SRC_DIR)/coder.c \
+	   $(SRC_DIR)/dongle.c
 
 OBJ_DIR = objects
 SRC_DIR = sources

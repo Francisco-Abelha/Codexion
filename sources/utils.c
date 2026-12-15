@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:17:13 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 17:14:28 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:40:06 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,19 @@ void	my_print(t_coder *coder, char *message)
 	pthread_mutex_unlock(&coder->simulation->print_lock);
 }
 
-void	my_usleep(int milliseconds)
+void	my_usleep(t_simulation *sim, int milliseconds)
 {
-	usleep(milliseconds * 1000);
+	long	start_time;
+
+	start_time = get_current_time();
+	while (1)
+	{
+		if (is_over(sim) || milliseconds <= get_current_time() - start_time)
+		{
+			return ;
+		}
+		usleep(1000);
+	}
 }
 
 int	is_over(t_simulation *sim)

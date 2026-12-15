@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:21:19 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 14:54:56 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:43:52 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,13 @@ void	release_both(t_coder *coder)
 	unlock_the_pair(coder);
 }
 
-void	waiting_loop(t_coder *coder)
+int	waiting_loop(t_coder *coder)
 {
 	while (!try_take_both(coder))
-		my_usleep(1);
+	{
+		if (is_over(coder->simulation))
+			return (0);
+		my_usleep(coder->simulation, 1);
+	}
+	return (1);
 }

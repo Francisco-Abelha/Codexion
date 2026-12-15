@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:41:21 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 18:06:22 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:34:03 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,6 @@ void	*monitor_routine(void *sim)
 	{
 		if (all_done(my_sim) || check_burnout(my_sim))
 			return (NULL);
-		my_usleep(1);
+		my_usleep(sim, 1);
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 18:05:44 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:44:00 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,12 +81,12 @@ int		init_simulation(t_simulation *sim);
 int		launcher(t_simulation *sim);
 void	*routine(void *coder);
 void	my_print(t_coder *coder, char *message);
-void	my_usleep(int milliseconds);
+void	my_usleep(t_simulation*sim, int milliseconds);
 void	lock_the_pair(t_coder *coder);
 void	unlock_the_pair(t_coder *coder);
 int		try_take_both(t_coder *coder);
 void	release_both(t_coder *coder);
-void	waiting_loop(t_coder *coder);
+int		waiting_loop(t_coder *coder);
 int		is_over(t_simulation *sim);
 void	set_over(t_simulation *sim);
 int		all_done(t_simulation *sim);

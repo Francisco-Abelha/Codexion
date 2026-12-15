@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 17:42:04 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:53:54 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,23 @@
 
 void	coder_cycle(t_coder *coder)
 {
-	waiting_loop(coder);
+	if (waiting_loop(coder) == 0)
+		return ;
 	my_print(coder, "has taken a dongle");
 	my_print(coder, "has taken a dongle");
 	pthread_mutex_lock(&coder->compile_info_lock);
 	coder->last_compile_start_value = get_current_time();
 	pthread_mutex_unlock(&coder->compile_info_lock);
 	my_print(coder, "is compiling");
-	my_usleep(coder->simulation->rules.time_to_compile);
+	my_usleep(coder->simulation, coder->simulation->rules.time_to_compile);
 	release_both(coder);
 	pthread_mutex_lock(&coder->compile_info_lock);
 	coder->num_compiles++;
 	pthread_mutex_unlock(&coder->compile_info_lock);
 	my_print(coder, "is debugging");
-	my_usleep(coder->simulation->rules.time_to_debug);
+	my_usleep(coder->simulation, coder->simulation->rules.time_to_debug);
 	my_print(coder, "is refactoring");
-	my_usleep(coder->simulation->rules.time_to_refactor);
+	my_usleep(coder->simulation, coder->simulation->rules.time_to_refactor);
 }
 
 void	*routine(void *coder)
@@ -39,7 +40,8 @@ void	*routine(void *coder)
 
 	my_coder = (t_coder *)coder;
 	required_compiles = my_coder->simulation->rules.number_of_compiles_required;
-	while (my_coder->num_compiles < required_compiles)
+	while (my_coder->num_compiles < required_compiles
+		&& !is_over(my_coder->simulation))
 		coder_cycle(my_coder);
 	return (NULL);
 }

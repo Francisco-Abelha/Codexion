@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:21:19 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 18:43:52 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:25:05 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,15 @@ void	unlock_the_pair(t_coder *coder)
 
 int	try_take_both(t_coder *coder)
 {
+	long	left_release;
+	long	right_release;
+
 	lock_the_pair(coder);
-	if (coder->left_dongle->taken == 0 && coder->right_dongle->taken == 0)
+	left_release = get_current_time() - coder->left_dongle->released_at;
+	right_release = get_current_time() - coder->right_dongle->released_at;
+	if ((coder->left_dongle->taken == 0 && coder->right_dongle->taken == 0)
+		&& right_release >= coder->simulation->rules.dongle_cooldown
+		&& left_release >= coder->simulation->rules.dongle_cooldown)
 	{
 		coder->left_dongle->taken = 1;
 		coder->right_dongle->taken = 1;

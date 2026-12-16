@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 23:19:47 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 16:54:01 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:48:58 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ void	*routine(void *coder)
 		lone_coder(my_coder);
 		return (NULL);
 	}
+	if (my_coder->id % 2 == 0)
+		my_usleep(my_coder->simulation, 5);
 	while (!is_over(my_coder->simulation))
 		coder_cycle(my_coder);
 	return (NULL);

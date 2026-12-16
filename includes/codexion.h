@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:47:49 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:29:03 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # include <pthread.h>
 
 typedef struct s_simulation	t_simulation;
+typedef struct s_heap		t_heap;
 
 typedef struct s_args
 {
@@ -40,6 +41,7 @@ typedef struct s_dongle
 	int				taken;
 	long			released_at;
 	pthread_mutex_t	lock;
+	t_heap			*heap;
 }	t_dongle;
 
 typedef struct s_coder

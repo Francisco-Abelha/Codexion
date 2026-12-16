@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 15:32:18 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 17:32:43 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:24:06 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void	destroy_dongles(t_simulation *sim, int count)
 	i = 0;
 	while (i < count)
 	{
+		free_heap(sim->dongles[i].heap);
 		pthread_mutex_destroy(&sim->dongles[i].lock);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 15:36:15 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:35:58 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,5 +123,6 @@ int		peek_heap(t_heap *heap, t_entry *entry);
 long	get_priority(t_coder *coder, t_dongle *dongle);
 void	join_queues(t_coder *coder);
 int		queue_check(t_coder *coder);
+int		comes_before(t_entry *entry_a, t_entry *entry_b);
 
 #endif

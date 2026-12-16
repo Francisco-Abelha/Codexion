@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 23:18:16 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:33:47 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:42:03 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@ int	add_entry(t_heap *heap, t_entry *entry)
 	i = heap->size - 1;
 	heap->entries_array[i] = *entry;
 	while (i != 0
-		&& heap->entries_array[(i - 1) / 2].priority_num
-		> heap->entries_array[i].priority_num)
+		&& comes_before(&heap->entries_array[i],
+			&heap->entries_array[(i - 1) / 2]))
 	{
 		swap(&heap->entries_array[i], &heap->entries_array[(i - 1) / 2]);
 		i = (i - 1) / 2;

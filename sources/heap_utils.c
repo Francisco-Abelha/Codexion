@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 00:23:11 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:47:39 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:42:24 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,12 @@ void	heapify(t_heap *heap, int pos)
 	left = 2 * pos + 1;
 	right = 2 * pos + 2;
 	if (left < heap->size
-		&& heap->entries_array[left].priority_num
-		< heap->entries_array[smallest].priority_num)
+		&& comes_before(&heap->entries_array[left],
+			&heap->entries_array[smallest]))
 		smallest = left;
 	if (right < heap->size
-		&& heap->entries_array[right].priority_num
-		< heap->entries_array[smallest].priority_num)
+		&& comes_before(&heap->entries_array[right],
+			&heap->entries_array[smallest]))
 		smallest = right;
 	if (smallest != pos)
 	{
@@ -43,4 +43,15 @@ int	peek_heap(t_heap *heap, t_entry *entry)
 		return (0);
 	*entry = heap->entries_array[0];
 	return (1);
+}
+
+int	comes_before(t_entry *entry_a, t_entry *entry_b)
+{
+	if (entry_a->priority_num == entry_b->priority_num)
+	{
+		if ((entry_a->coder->id % 2 == 0) != (entry_b->coder->id % 2 == 0))
+			return (entry_a->coder->id % 2 != 0);
+		return (entry_a->coder->id < entry_b->coder->id);
+	}
+	return (entry_a->priority_num < entry_b->priority_num);
 }

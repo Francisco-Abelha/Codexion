@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:38:33 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:47:49 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,5 +115,6 @@ int		extract_entry(t_heap *heap, t_entry *entry);
 void	free_heap(t_heap *heap);
 //heap_utils.c
 void	heapify(t_heap *heap, int pos);
+int		peek_heap(t_heap *heap, t_entry *entry);
 
 #endif

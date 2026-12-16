@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 00:23:11 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 00:38:05 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:47:39 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,13 @@ void	heapify(t_heap *heap, int pos)
 		swap(&heap->entries_array[pos], &heap->entries_array[smallest]);
 		heapify(heap, smallest);
 	}
+}
+
+int	peek_heap(t_heap *heap, t_entry *entry)
+{
+	if (heap == NULL || heap->entries_array == NULL
+		|| heap->size == 0 || entry == NULL)
+		return (0);
+	*entry = heap->entries_array[0];
+	return (1);
 }

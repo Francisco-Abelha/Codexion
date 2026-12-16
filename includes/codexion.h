@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/15 19:06:15 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:38:33 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,19 @@ typedef struct s_simulation
 	pthread_t		monitor;
 }	t_simulation;
 
+typedef struct s_entry
+{
+	t_coder			*coder;
+	long			priority_num;
+}	t_entry;
+
+typedef struct s_heap
+{
+	t_entry			*entries_array;
+	int				size;
+	int				capacity;
+}	t_heap;
+
 int		parse_args(t_args *args, char **argv);
 int		check_scheduler(char *scheduler);
 int		to_int(char *s, int *out);
@@ -94,5 +107,13 @@ void	print_burnout(t_coder *coder);
 int		check_burnout(t_simulation *sim);
 void	*monitor_routine(void *sim);
 void	lone_coder(t_coder *coder);
+//heap.c
+void	swap(t_entry *entry_a, t_entry *entry_b);
+t_heap	*create_heap(int capacity);
+int		add_entry(t_heap *heap, t_entry *entry);
+int		extract_entry(t_heap *heap, t_entry *entry);
+void	free_heap(t_heap *heap);
+//heap_utils.c
+void	heapify(t_heap *heap, int pos);
 
 #endif

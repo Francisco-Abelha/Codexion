@@ -15,7 +15,8 @@ SRCS = $(SRC_DIR)/codexion.c \
 	   $(SRC_DIR)/dongle.c \
 	   $(SRC_DIR)/monitor.c \
 	   $(SRC_DIR)/heap.c \
-	   $(SRC_DIR)/heap_utils.c
+	   $(SRC_DIR)/heap_utils.c \
+	   $(SRC_DIR)/queue.c
 
 OBJ_DIR = objects
 SRC_DIR = sources

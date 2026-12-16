@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 18:58:44 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 13:29:59 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:50:47 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ int	init_dongles(t_simulation *sim)
 	{
 		sim->dongles[i].taken = 0;
 		sim->dongles[i].released_at = 0;
+		sim->dongles[i].fifo_counter = 0;
 		sim->dongles[i].heap = create_heap(2);
 		if (!(sim->dongles[i].heap))
 			return (destroy_dongles(sim, i), 0);

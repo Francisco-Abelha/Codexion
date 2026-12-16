@@ -6,7 +6,7 @@
 /*   By: fgoncal2 <fgoncal2@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 20:04:20 by fgoncal2          #+#    #+#             */
-/*   Updated: 2026/12/16 13:29:03 by fgoncal2         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:36:15 by fgoncal2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ typedef struct s_dongle
 {
 	int				taken;
 	long			released_at;
+	long			fifo_counter;
 	pthread_mutex_t	lock;
 	t_heap			*heap;
 }	t_dongle;
@@ -118,5 +119,9 @@ void	free_heap(t_heap *heap);
 //heap_utils.c
 void	heapify(t_heap *heap, int pos);
 int		peek_heap(t_heap *heap, t_entry *entry);
+//queue.c
+long	get_priority(t_coder *coder, t_dongle *dongle);
+void	join_queues(t_coder *coder);
+int		queue_check(t_coder *coder);
 
 #endif
